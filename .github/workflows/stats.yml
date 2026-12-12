@@ -16,6 +16,11 @@ concurrency:
 
 env:
   PLUGIN_ID: flint-chart
+  # The data is committed to its own branch, not to main. main's ruleset requires
+  # the CI checks, so a bot commit pushed straight to main would be rejected
+  # (GH013), and a daily data commit on main would also crowd its history. The
+  # README loads the badge and chart from this branch.
+  STATS_BRANCH: stats
 
 jobs:
   stats:
@@ -36,6 +41,21 @@ jobs:
       - if: steps.listed.outputs.listed == 'true'
         uses: actions/checkout@v7
 
+      # The action extends the history.json it finds in its output directory, so
+      # it has to run on top of the stats branch. The first run starts that branch
+      # as an orphan, with none of main's files in it, and the action rebuilds the
+      # history from Obsidian's repository.
+      - if: steps.listed.outputs.listed == 'true'
+        name: Switch to the stats branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$STATS_BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$STATS_BRANCH"
+            git switch --detach FETCH_HEAD
+          else
+            echo "::notice::No $STATS_BRANCH branch yet; starting it."
+            git switch --orphan "$STATS_BRANCH"
+          fi
+
       - if: steps.listed.outputs.listed == 'true'
         name: Generate badge and chart
         uses: yut0takagi/obsidian-plugin-stats-badge@v1
@@ -55,4 +75,4 @@ jobs:
           git add .github/stats
           # [skip ci] keeps the daily data commit from starting other workflows.
           git commit -m 'chore: update Obsidian download stats [skip ci]'
-          git push
+          git push origin "HEAD:refs/heads/$STATS_BRANCH"
