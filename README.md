@@ -1,8 +1,8 @@
 # Flint Chart
 
-![Downloads](https://raw.githubusercontent.com/yut0takagi/obsidian-flint-chart/main/.github/stats/badge.svg)
+![Downloads](https://raw.githubusercontent.com/yut0takagi/obsidian-flint-chart/stats/.github/stats/badge.svg)
 
-![Download history](https://raw.githubusercontent.com/yut0takagi/obsidian-flint-chart/main/.github/stats/downloads.svg)
+![Download history](https://raw.githubusercontent.com/yut0takagi/obsidian-flint-chart/stats/.github/stats/downloads.svg)
 
 Write a chart in a note by saying what your data **means** and which chart you want. Scales, axes, aggregation, number formats, layout and colour are worked out for you.
 
