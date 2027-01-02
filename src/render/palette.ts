@@ -15,7 +15,7 @@ export const LIGHT_PALETTE: ChartPalette = {
 };
 
 export function readPalette(element: HTMLElement): ChartPalette {
-  const style = getComputedStyle(element);
+  const style = themeStyle(element);
   const read = (name: string, fallback: string): string => {
     const value = style.getPropertyValue(name).trim();
     return value === "" ? fallback : value;
@@ -32,6 +32,14 @@ export function readPalette(element: HTMLElement): ChartPalette {
 
 /** The note's own background, painted behind a PNG exported with the theme. */
 export function readBackground(element: HTMLElement): string {
-  const value = getComputedStyle(element).getPropertyValue("--background-primary").trim();
+  const value = themeStyle(element).getPropertyValue("--background-primary").trim();
   return value === "" ? "#ffffff" : value;
+}
+
+/**
+ * Obsidian renders a code block before putting it in the page, and a detached
+ * element has no computed style, so the theme is read from the page until then.
+ */
+function themeStyle(element: HTMLElement): CSSStyleDeclaration {
+  return getComputedStyle(element.isConnected ? element : element.ownerDocument.body);
 }
