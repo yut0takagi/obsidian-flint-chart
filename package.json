@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "echarts": "6.1.0",
-    "flint-chart": "1.2.1"
+    "flint-chart": "1.2.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
