@@ -24,7 +24,7 @@ export interface ControllerSettings {
 }
 
 export interface ControllerDeps {
-  parseYaml(text: string): unknown;
+  parseYaml: (text: string) => unknown;
   reader: VaultReader;
   host: ChartHost;
   settings(): ControllerSettings;
@@ -32,9 +32,9 @@ export interface ControllerDeps {
    * Opens the chart's actions (copy, save). `anchor` is the button when it was
    * clicked, undefined for a right-click on the chart. Omit for no button.
    */
-  onActions?(event: MouseEvent, controller: BlockController, anchor: HTMLElement | undefined): void;
+  onActions?: (event: MouseEvent, controller: BlockController, anchor: HTMLElement | undefined) => void;
   /** Draws the actions button's icon. */
-  decorateActions?(button: HTMLElement): void;
+  decorateActions?: (button: HTMLElement) => void;
 }
 
 export class BlockController implements PngSource {

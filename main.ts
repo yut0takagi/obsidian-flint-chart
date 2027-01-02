@@ -191,7 +191,7 @@ export default class FlintChartPlugin extends Plugin {
   private pickChart(input: DataInput, notePath: string, insert: (block: string) => void): void {
     const deps: CandidateDeps = {
       parseYaml,
-      palette: readPalette(document.body),
+      palette: readPalette(activeDocument.body),
       sourcePath: notePath,
       defaultSize: { width: this.settings.defaultWidth, height: this.settings.defaultHeight },
     };

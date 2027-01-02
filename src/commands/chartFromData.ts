@@ -151,7 +151,7 @@ export function onOwnLine(before: string, after: string, block: string): string 
  * else — a number, a boolean, a comment, a nested mapping — is quoted.
  */
 export function yamlScalar(text: string): string {
-  const plain = /^[\p{L}\p{N}_][\p{L}\p{N}_ ().\/-]*$/u.test(text) && !/\s$/.test(text);
+  const plain = /^[\p{L}\p{N}_][\p{L}\p{N}_ ()./-]*$/u.test(text) && !/\s$/.test(text);
   const ambiguous = /^[-+.]?\d/.test(text) || /^(true|false|yes|no|on|off|y|n|null)$/i.test(text);
   return plain && !ambiguous ? text : JSON.stringify(text);
 }

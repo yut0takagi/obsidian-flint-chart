@@ -132,6 +132,7 @@ describe("fileSlug", () => {
 
   it("never yields a hidden file, an empty name or an over-long one", () => {
     expect(fileSlug("...hidden")).toBe("hidden");
+    expect(fileSlug("a\u0000b\u001fc\u0085d")).toBe("a-b-c-d");
     expect(fileSlug(" / ? ")).toBeUndefined();
     expect(fileSlug(undefined)).toBeUndefined();
     expect(fileSlug("x".repeat(200))!.length).toBeLessThanOrEqual(60);
