@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { load } from "js-yaml";
+import { parse as load } from "yaml";
 import { BlockController } from "../src/render/BlockController";
 import { buildChart } from "../src/chart/pipeline";
 import type { ControllerSettings } from "../src/render/BlockController";

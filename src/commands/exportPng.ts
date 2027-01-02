@@ -123,7 +123,7 @@ export function exportFolder(setting: string, normalize: (path: string) => strin
 export function fileSlug(title: string | undefined): string | undefined {
   if (title === undefined) return undefined;
   const slug = title
-    .replace(/[\\/:*?"<>|#^[\]\u0000-\u001f]/g, " ")
+    .replace(/[\\/:*?"<>|#^[\]\p{Cc}]/gu, " ")
     .trim()
     .replace(/\s+/g, "-")
     .replace(/^\.+/, "")

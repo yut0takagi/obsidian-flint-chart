@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Both are needed to sign the release files below.
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -32,6 +35,15 @@ jobs:
             echo "tag ${GITHUB_REF_NAME} does not match manifest version ${MANIFEST_VERSION}"
             exit 1
           fi
+
+      # Lets anyone check that the released files were built here, from this repository.
+      - name: Attest the release files
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Create the release
         env:

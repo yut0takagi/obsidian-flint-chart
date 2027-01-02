@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { load } from "js-yaml";
+import { parse as load } from "yaml";
 import * as echarts from "echarts";
 import { buildChart } from "../src/chart/pipeline";
 import { chartTypes } from "../src/chart/templates";

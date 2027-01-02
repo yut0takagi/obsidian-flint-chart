@@ -111,7 +111,7 @@ function parseJson(content: string, path: string): Result<Row[]> {
       }],
     };
   }
-  return { ok: true, value: rows as Row[], warnings: [] };
+  return { ok: true, value: rows, warnings: [] };
 }
 
 function parseTable(content: string, path: string, table?: string): Result<Row[]> {

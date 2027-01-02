@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { load } from "js-yaml";
+import { parse as load } from "yaml";
 import {
   blockBody,
   channelSummary,

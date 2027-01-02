@@ -11,6 +11,6 @@ export const echartsHost: ChartHost = {
       renderer,
       width: size?.width ?? "auto",
       height: size?.height ?? "auto",
-    }) as unknown as ChartInstance;
+    });
   },
 };

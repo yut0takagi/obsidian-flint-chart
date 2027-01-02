@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { load } from "js-yaml";
+import { parse as load } from "yaml";
 import * as echarts from "echarts";
 import { BlockController } from "../src/render/BlockController";
 import { exportCharts } from "../src/commands/exportPng";

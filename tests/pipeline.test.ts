@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { load } from "js-yaml";
+import { parse as load } from "yaml";
 import { buildChart } from "../src/chart/pipeline";
 import type { PipelineDeps } from "../src/chart/pipeline";
 import type { ChartPalette } from "../src/chart/applyObsidianTheme";

@@ -17,7 +17,7 @@ import type { BlockIssue, Result, Size } from "../types";
  */
 
 export interface PipelineDeps {
-  /** Obsidian's `parseYaml` in production; `js-yaml`'s `load` in tests. */
+  /** Obsidian's `parseYaml` in production; `yaml`'s `parse` in tests. */
   parseYaml(text: string): unknown;
   reader: VaultReader;
   palette: ChartPalette;

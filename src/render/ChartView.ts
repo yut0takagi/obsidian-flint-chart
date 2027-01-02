@@ -112,7 +112,7 @@ export class ChartView {
     if (this.instance === undefined || this.shown === undefined) return undefined;
     const option = options.option ?? this.shown.option;
     const size = this.snapshotSize();
-    const instance = this.host.init(document.createElement("div"), "canvas", size);
+    const instance = this.host.init(createDiv(), "canvas", size);
     try {
       instance.setOption({ ...option, animation: false }, true);
       return instance.getDataURL({
@@ -153,8 +153,7 @@ export class ChartView {
 
   private ensureCanvas(): HTMLElement {
     if (this.canvas === undefined) {
-      const canvas = document.createElement("div");
-      canvas.className = "flint-chart-canvas";
+      const canvas = createDiv({ cls: "flint-chart-canvas" });
       const actions = this.actions;
       if (actions !== undefined) {
         canvas.addEventListener("contextmenu", (event) => {
@@ -176,10 +175,11 @@ export class ChartView {
   private ensureActionsButton(): void {
     const actions = this.actions;
     if (actions === undefined || this.actionsButton !== undefined) return;
-    const button = document.createElement("button");
-    button.className = "flint-chart-actions clickable-icon";
-    button.setAttribute("aria-label", actions.label);
-    button.textContent = "\u22ef";
+    const button = createEl("button", {
+      cls: "flint-chart-actions clickable-icon",
+      text: "\u22ef",
+      attr: { "aria-label": actions.label },
+    });
     actions.decorate?.(button);
     // In Live Preview the editor would otherwise take the press and move the
     // cursor into the block, swapping the chart for its source.
@@ -203,7 +203,7 @@ export class ChartView {
 
   private ensureIssues(): HTMLElement {
     if (this.issues === undefined) {
-      const issues = document.createElement("div");
+      const issues = createDiv();
       this.container.appendChild(issues);
       this.issues = issues;
     }
